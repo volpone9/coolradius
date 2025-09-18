@@ -1,0 +1,4 @@
+/var/www/html/misc/a.php:16:h2 { background: #4CAF50; color: white; padding: 8px; border-radius: 4px; }
+/var/www/html/misc/audit_project.sh:214:RADIUS_FILE="${OUT_PATH}/12_radius_integration.txt"
+/var/www/html/misc/audit_project.sh:217:  | xargs -r grep -RInE "freeradius|radius|radacct|radcheck|radreply|radpostauth|radusergroup" \
+/var/www/html/misc/audit_project.sh:261:  echo "- See 12_radius_integration.txt for RADIUS references"

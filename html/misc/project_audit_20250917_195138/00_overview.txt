@@ -1,0 +1,8 @@
+Project root: /var/www/html/misc
+Generated at: 20250917_195138
+
+Top-level items:
+a.php
+audit_project.sh
+composer.json
+project_audit_20250917_195138

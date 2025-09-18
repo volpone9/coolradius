@@ -1,0 +1,63 @@
+1:<?php
+2:// استدعاء ملف الاتصال
+3:require_once '/var/www/secure_config/config.php';
+4:
+5:// جلب أسماء الجداول
+6:$tables = $pdo->query("SHOW TABLES")->fetchAll(PDO::FETCH_COLUMN);
+7:
+8:?>
+9:<!DOCTYPE html>
+10:<html lang="ar" dir="rtl">
+11:<head>
+12:<meta charset="UTF-8">
+13:<title>هيكل قاعدة البيانات</title>
+14:<style>
+15:body { font-family: Tahoma, sans-serif; background: #f4f6f8; padding: 20px; }
+16:h2 { background: #4CAF50; color: white; padding: 8px; border-radius: 4px; }
+17:table { border-collapse: collapse; width: 100%; margin-bottom: 30px; background: white; }
+18:th, td { border: 1px solid #ccc; padding: 6px; text-align: center; font-size: 14px; }
+19:th { background: #4CAF50; color: white; }
+20:tr:nth-child(even) { background: #f9f9f9; }
+21:</style>
+22:</head>
+23:<body>
+24:<h1>📋 هيكل قاعدة البيانات</h1>
+25:
+26:<?php
+27:foreach ($tables as $table) {
+28:    echo "<h2>📂 جدول: {$table}</h2>";
+29:    echo "<table>";
+30:    echo "<tr>
+31:            <th>اسم العمود</th>
+32:            <th>نوع البيانات</th>
+33:            <th>الطول/القيمة</th>
+34:            <th>يسمح بـ NULL</th>
+35:            <th>القيمة الافتراضية</th>
+36:            <th>المفتاح</th>
+37:          </tr>";
+38:
+39:    $stmt = $pdo->query("SHOW COLUMNS FROM `$table`");
+40:    while ($col = $stmt->fetch(PDO::FETCH_ASSOC)) {
+41:        // استخراج الطول من النوع إذا كان موجود
+42:        $type = $col['Type'];
+43:        $length = '';
+44:        if (preg_match('/^([a-zA-Z]+)\\((\\d+)\\)/', $type, $matches)) {
+45:            $type = $matches[1];
+46:            $length = $matches[2];
+47:        }
+48:
+49:        echo "<tr>
+50:                <td>{$col['Field']}</td>
+51:                <td>{$type}</td>
+52:                <td>{$length}</td>
+53:                <td>{$col['Null']}</td>
+54:                <td>" . ($col['Default'] === null ? '—' : htmlspecialchars($col['Default'])) . "</td>
+55:                <td>{$col['Key']}</td>
+56:              </tr>";
+57:    }
+58:    echo "</table>";
+59:}
+60:?>
+61:
+62:</body>
+63:</html>

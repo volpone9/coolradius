@@ -1,0 +1,16 @@
+== Internal links (unique):
+
+== Form actions (unique):
+
+== Route definitions (grepped):
+
+ {$table}</h2>";
+ 1px solid #ccc; padding: 6px; text-align: center; font-size: 14px; }
+ #4CAF50; color: white; }
+ #4CAF50; color: white; padding: 8px; border-radius: 4px; }
+ collapse; width: 100%; margin-bottom: 30px; background: white; }
+:FETCH_ASSOC)) {
+:FETCH_COLUMN);
+ htmlspecialchars($col['Default'])) . "</td>
+nth-child(even) { background: #f9f9f9; }
+ Tahoma, sans-serif; background: #f4f6f8; padding: 20px; }

@@ -1,0 +1,5 @@
+Framework: plain-php
+PHP present: yes
+
+Key markers:
+- composer.json

@@ -1,0 +1,5 @@
+== Sizes (top 100 by bytes)
+      1997 /var/www/html/misc/a.php
+
+== Lines of code (top 100 by lines)
+        63 /var/www/html/misc/a.php
