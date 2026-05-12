@@ -2,7 +2,7 @@
 $host = "localhost";
 $dbname = "radius";
 $dbuser = "radius";
-$dbpass = "Volpone.011235";
+$dbpass = "1235";
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $dbuser, $dbpass);
